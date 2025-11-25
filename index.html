@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expor Maker - 7º Ano</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0057b7;
+            --secondary: #00a676;
+            --dark: #101935;
+            --light: #f5f7fb;
+            --accent: #ffd166;
+            color-scheme: light;
+        }
+
+        body {
+            font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .hero {
+            position: relative;
+            background: radial-gradient(circle at top left, rgba(0, 87, 183, 0.9), rgba(0, 166, 118, 0.9)), url("https://images.unsplash.com/photo-1484910292437-025e5d13ce87?auto=format&fit=crop&w=1600&q=80") center/cover;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: -20% 40% 45% -25%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.25), transparent 65%);
+            transform: rotate(8deg);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 55% -30% -20% 55%;
+            background: radial-gradient(circle, rgba(255, 209, 102, 0.35), transparent 70%);
+            transform: rotate(-12deg);
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .school-logo {
+            width: 150px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0 10px 24px rgba(16, 25, 53, 0.35));
+        }
+
+        .logo-frame {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: 28px;
+            padding: 1.25rem 1.75rem;
+            box-shadow: 0 18px 40px rgba(16, 25, 53, 0.18);
+        }
+
+        .badge-pill {
+            border-radius: 999px;
+            backdrop-filter: blur(6px);
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            font-weight: 600;
+        }
+
+        .card-glass {
+            background: rgba(255, 255, 255, 0.92);
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 20px 45px rgba(16, 25, 53, 0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hero .d-inline-flex {
+            justify-content: center;
+        }
+
+        .card-glass:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 55px rgba(16, 25, 53, 0.18);
+        }
+
+        .icon-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(0, 87, 183, 0.12);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.6rem;
+        }
+
+        .timeline {
+            border-left: 3px dashed rgba(0, 87, 183, 0.25);
+            padding-left: 1.5rem;
+            margin-left: 0.75rem;
+        }
+
+        .timeline-step {
+            position: relative;
+            margin-bottom: 1.75rem;
+        }
+
+        .timeline-step::before {
+            content: "";
+            position: absolute;
+            left: -2.08rem;
+            top: 0.35rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 0 0 6px rgba(0, 87, 183, 0.18);
+        }
+
+        .r-card {
+            border-radius: 16px;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(0, 87, 183, 0.08), rgba(0, 166, 118, 0.12));
+            height: 100%;
+        }
+
+        .r-card i {
+            color: var(--secondary);
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+        }
+
+        @media (max-width: 991.98px) {
+            .hero .row {
+                text-align: center;
+            }
+
+            .school-logo {
+                width: 120px;
+            }
+
+            .logo-frame {
+                padding: 1rem 1.5rem;
+                border-radius: 22px;
+            }
+
+            .timeline {
+                border-left: none;
+                margin-left: 0;
+                padding-left: 0;
+            }
+
+            .timeline-step::before {
+                display: none;
+            }
+
+            .icon-circle {
+                margin: 0 auto 1rem;
+            }
+
+            .card-glass:hover {
+                transform: none;
+                box-shadow: 0 20px 45px rgba(16, 25, 53, 0.12);
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero::before,
+            .hero::after {
+                display: none;
+            }
+
+            .school-logo {
+                width: 100px;
+                filter: drop-shadow(0 6px 16px rgba(16, 25, 53, 0.3));
+            }
+
+            .logo-frame {
+                padding: 0.85rem 1.25rem;
+                border-radius: 18px;
+            }
+
+            .badge {
+                font-size: 0.85rem;
+            }
+
+            .card-body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero py-5 py-lg-6">
+        <div class="container py-4">
+            <div class="row align-items-center justify-content-center g-4 text-center">
+                <div class="col-12 col-lg-9 col-xl-8">
+                    <div class="mb-4">
+                        <span class="logo-frame">
+                            <img src="loogo.png" class="school-logo" alt="Logo Centro Educacional Manaim">
+                        </span>
+                    </div>
+                    <span class="badge badge-pill text-uppercase px-3 py-2 mb-3">Projeto Expor Maker</span>
+                    <h1 class="hero-title display-4 fw-bold mb-3">Elevador Hidráulico com Sustentabilidade e IA</h1>
+                    <p class="lead mb-4">A turma do 7º ano explorando ciência, engenharia e tecnologia para construir soluções que cuidam do planeta e do futuro.</p>
+                    <div class="d-inline-flex flex-wrap gap-3">
+                        <span class="badge bg-light text-dark shadow-sm px-3 py-2"><i class="bi bi-people-fill me-2"></i>Turma 7º Ano</span>
+                        <span class="badge bg-warning text-dark shadow-sm px-3 py-2"><i class="bi bi-lightbulb me-2"></i>Expor Maker 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <section class="mb-5">
+                <div class="row g-4 align-items-stretch">
+                    <div class="col-lg-5">
+                        <div class="card card-glass h-100">
+                            <div class="card-body p-4">
+                                <div class="icon-circle mb-3">
+                                    <i class="bi bi-stars"></i>
+                                </div>
+                                <h2 class="h4 fw-semibold mb-3">Integrantes</h2>
+                                <p class="mb-4">Cada integrante contribui com ideias, pesquisas e experimentos para tornar o projeto mais inteligente, sustentável e divertido.</p>
+                                <ul class="list-unstyled m-0">
+                                    <li class="d-flex align-items-center mb-3"><i class="bi bi-person-check-fill text-primary me-3"></i>Arthur Alves</li>
+                                    <li class="d-flex align-items-center mb-3"><i class="bi bi-person-check-fill text-primary me-3"></i>João Arthur</li>
+                                    <li class="d-flex align-items-center mb-3"><i class="bi bi-person-check-fill text-primary me-3"></i>Manuela Alves</li>
+                                    <li class="d-flex align-items-center mb-3"><i class="bi bi-person-check-fill text-primary me-3"></i>Miguel de Paula</li>
+                                    <li class="d-flex align-items-center"><i class="bi bi-person-check-fill text-primary me-3"></i>Rafael de Paula</li>
+                                </ul>
+                                <div class="d-flex align-items-center mt-4 pt-3 border-top">
+                                    <i class="bi bi-mortarboard-fill text-secondary me-3"></i>
+                                    <div>
+                                        <div class="small text-uppercase text-muted fw-semibold">Professores orientadores</div>
+                                        <div class="fw-semibold">Junior e Hanna</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="card card-glass h-100">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="icon-circle me-3">
+                                        <i class="bi bi-water"></i>
+                                    </div>
+                                    <h2 class="h4 fw-semibold mb-0">Elevador Hidráulico inteligente</h2>
+                                </div>
+                                <p class="mb-4">Um elevador hidráulico utiliza a pressão de um fluido, como água ou óleo, para mover um pistão e elevar cargas com suavidade. Sensores e algoritmos de inteligência artificial ajudam a acompanhar esse processo, otimizando consumo de energia, detectando falhas e sugerindo ajustes preventivos.</p>
+                                <div class="timeline">
+                                    <div class="timeline-step">
+                                        <h3 class="h6 fw-semibold mb-1">Princípio físico</h3>
+                                        <p class="mb-0">A pressão do fluido distribuída dentro de cilindros interligados gera força capaz de empurrar o pistão para cima, transformando energia hidráulica em movimento.</p>
+                                    </div>
+                                    <div class="timeline-step">
+                                        <h3 class="h6 fw-semibold mb-1">Acesso facilitado</h3>
+                                        <p class="mb-0">Elevadores hidráulicos aparecem em hospitais, residências e indústrias porque garantem deslocamento suave, controle preciso e exigem menos espaço que sistemas tradicionais.</p>
+                                    </div>
+                                    <div class="timeline-step mb-0">
+                                        <h3 class="h6 fw-semibold mb-1">Conexão com IA</h3>
+                                        <p class="mb-0">Soluções inteligentes coletam dados em tempo real, analisam padrões de uso e emitem alertas antecipados de manutenção, aumentando a segurança e reduzindo custos.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-5">
+                <div class="card card-glass">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-lg-6">
+                                <div class="icon-circle mb-3">
+                                    <i class="bi bi-rocket-takeoff"></i>
+                                </div>
+                                <h2 class="h4 fw-semibold mb-3">Catapulta: energia em movimento</h2>
+                                <p>A catapulta é uma máquina simples que armazena energia potencial por meio de uma alavanca, mola ou contrapeso. Quando liberada, essa energia se transforma em energia cinética, arremessando um objeto a distâncias maiores que a força humana alcançaria.</p>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="bg-white rounded-4 shadow-sm p-4">
+                                    <div class="d-flex align-items-start mb-3">
+                                        <i class="bi bi-activity text-primary me-3 fs-3"></i>
+                                        <div>
+                                            <h3 class="h6 fw-semibold mb-1">Aprendizados</h3>
+                                            <p class="mb-0">O estudo desse dispositivo explica conceitos de física como impulso, trajetória, conservação de energia e comportamento de materiais sob tensão.</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start">
+                                        <i class="bi bi-diagram-3 text-secondary me-3 fs-3"></i>
+                                        <div>
+                                            <h3 class="h6 fw-semibold mb-1">Conexões</h3>
+                                            <p class="mb-0">Os princípios observados na catapulta também apoiam projetos de engenharia e robótica que exigem controle de movimento, calibragem de forças e planejamento seguro de lançamentos.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-5">
+                <div class="row g-4">
+                    <div class="col-xl-4">
+                        <div class="card card-glass h-100">
+                            <div class="card-body p-4">
+                                <div class="icon-circle mb-3">
+                                    <i class="bi bi-recycle"></i>
+                                </div>
+                                <h2 class="h4 fw-semibold mb-3">Sustentabilidade viva</h2>
+                                <p>Que tal transformar atitudes pequenas em impacto gigante? Use este momento para escolher materiais conscientes, reduzir desperdícios em casa e inspirar quem está ao seu redor.</p>
+                                <p class="mb-0">O QR Code deste site é a lembrancinha da nossa exposição: um convite para levar a mensagem da sustentabilidade com você e compartilhar com amigos e família.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-8">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="r-card h-100">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-question-diamond-fill fs-4 me-3"></i>
+                                        <h3 class="h6 fw-semibold mb-0">Repensar</h3>
+                                    </div>
+                                    <p class="mb-0">Antes de comprar ou descartar algo, pare um instante e questione: eu realmente preciso? Há uma versão mais sustentável? Esse hábito reduz o consumo desnecessário.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="r-card h-100">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-arrow-down-circle-fill fs-4 me-3"></i>
+                                        <h3 class="h6 fw-semibold mb-0">Reduzir</h3>
+                                    </div>
+                                    <p class="mb-0">Diminua embalagens descartáveis, evite produtos de uso único e priorize soluções duráveis. Menos lixo significa menos impacto ambiental.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="r-card h-100">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-arrow-repeat fs-4 me-3"></i>
+                                        <h3 class="h6 fw-semibold mb-0">Reutilizar</h3>
+                                    </div>
+                                    <p class="mb-0">Dê uma nova vida às coisas: transforme potes em organizadores, roupas antigas em bolsas ou brinquedos em arte. Criatividade poupa recursos naturais.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="r-card h-100">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-arrow-clockwise fs-4 me-3"></i>
+                                        <h3 class="h6 fw-semibold mb-0">Reciclar</h3>
+                                    </div>
+                                    <p class="mb-0">Separe papel, plástico, vidro e metal. Informe-se sobre os pontos de coleta da sua cidade e ajude esses materiais a voltarem para a cadeia produtiva.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="r-card h-100">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-hand-thumbs-down-fill fs-4 me-3"></i>
+                                        <h3 class="h6 fw-semibold mb-0">Recusar</h3>
+                                    </div>
+                                    <p class="mb-0">Diga não a sacolas desnecessárias, brindes descartáveis ou produtos que exploram o meio ambiente. Cada escolha consciente envia um recado positivo.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="r-card h-100">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="bi bi-cpu-fill fs-4 me-3"></i>
+                                        <h3 class="h6 fw-semibold mb-0">IA aliada</h3>
+                                    </div>
+                                    <p class="mb-0">Use a tecnologia como parceira: aplicativos, sensores e inteligência artificial podem mostrar como economizar energia e monitorar o consumo de água em casa.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="card card-glass">
+                            <div class="card-body p-4 p-lg-5">
+                                <div class="row g-4 align-items-center">
+                                    <div class="col-lg-6">
+                                        <h3 class="h5 fw-semibold mb-3">Assista e inspire-se</h3>
+                                        <p class="mb-0">Quer sentir a energia da sustentabilidade em ação? Assista ao vídeo e veja como atitudes criativas ajudam o planeta. Compartilhe com quem você ama e espalhe essa ideia!</p>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow-sm">
+                                            <iframe src="https://www.youtube.com/embed/OdsyXl7bF28" title="Sustentabilidade" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="card card-glass">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-lg-8">
+                                <h2 class="h4 fw-semibold mb-3">Impacto na comunidade</h2>
+                                <p class="mb-3">O projeto demonstra que tecnologia, educação e consciência ambiental podem caminhar juntas. Queremos inspirar outras turmas a pensar soluções para problemas reais usando criatividade, cooperação e ciência.</p>
+                                <p class="mb-0">Ao compartilhar nossos experimentos, evidenciamos que cada pequena ação contribui para um planeta mais saudável, eficiente e justo.</p>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="bg-white rounded-4 text-center shadow-sm p-4">
+                                    <div class="icon-circle mx-auto mb-3">
+                                        <i class="bi bi-globe-americas"></i>
+                                    </div>
+                                    <h3 class="h6 fw-semibold mb-2">Mensagem da turma</h3>
+                                    <p class="small mb-0">"Inovar é imaginar o futuro, construir no presente e proteger o planeta todos os dias."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="py-4">
+        <div class="container text-center small">
+            &copy; 2025 Turma 7º Ano • Expor Maker • Sustentabilidade, Criatividade e Tecnologia
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
